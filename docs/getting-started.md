@@ -9,15 +9,14 @@ You need Python 3.8 or newer. The GGUF commands also need the package `zstandard
 Install it:
 
 ```bash
-python -m pip install "mlcodec-gguf"        # pack, unpack, verify
-python -m pip install "mlcodec-gguf[hub]"    # also recipe and pull
-python -m pip install "mlcodec-gguf[gpu]"    # also --gpu: CuPy for CUDA 12
+python -m pip install "mlcodec-gguf @ git+https://github.com/sofffik/mlcodec-gguf"         # pack, unpack, verify
+python -m pip install "mlcodec-gguf[hub] @ git+https://github.com/sofffik/mlcodec-gguf"    # also recipe and pull
+python -m pip install "mlcodec-gguf[gpu] @ git+https://github.com/sofffik/mlcodec-gguf"    # also --gpu: CuPy for CUDA 12
 ```
 
-There are ready packages for Linux, macOS and Windows. On other systems, such as Alpine Linux, `pip` compiles the C libraries and needs
-Clang or GCC.
+`pip` compiles the C library and needs Clang or GCC. On Windows it downloads Zig by itself. The package is not on PyPI yet.
 
-The `pip` commands were not run for this page. The example programs are in the repository, not in the package: clone it first. Every command below was run from a source checkout with the libraries already built.
+The example programs are in the repository: clone it first.
 
 ## Make a small model
 

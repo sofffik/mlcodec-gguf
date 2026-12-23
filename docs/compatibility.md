@@ -11,8 +11,6 @@ Checked on 2026-12-23 on GitHub's hosted machines with small generated files, wi
 | Docker | `python:3.12-slim` with GCC, `python:3.12-alpine` (musl) with GCC, `python:3.9-bullseye` |
 | NumPy | 1.21 to 2.5. 1.19 was not tested |
 
-- **Ready packages** are built and checked for Linux x86-64 and ARM64 (glibc 2.17 or newer), macOS on Intel and Apple silicon, and Windows
-  x86-64. They need no compiler.
 - **From the source** a C compiler is needed on Linux and macOS: Clang or GCC. This is also the way for Alpine Linux (musl). On Windows the
   build downloads Zig.
 - **A wheel you build yourself** is for the machine that built it. On an older Linux it may fail with `GLIBC_... not found`.

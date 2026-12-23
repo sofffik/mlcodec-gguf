@@ -42,11 +42,13 @@ Tables, machines and raw logs: [Sizes and speed](docs/measurements.md).
 ## Install
 
 ```bash
-pip install mlcodec-gguf
+pip install git+https://github.com/sofffik/mlcodec-gguf
 ```
 
-There are ready packages for Linux (x86-64 and ARM64, glibc 2.17 or newer), macOS (Intel and Apple silicon) and Windows (x86-64). On other
-systems, such as Alpine Linux, pip compiles the C libraries and needs Clang or GCC.
+pip compiles the C library, so it needs Clang or GCC. On Windows it downloads Zig by itself. The package is not on PyPI yet.
+
+Without a compiler: the same commands are inside [mlcodec](https://github.com/sofffik/mlcodec), which has ready packages for Linux, macOS and
+Windows. `pip install "mlcodec[gguf]"` gives you `mlcodec gguf-pack`, `mlcodec gguf-verify` and so on.
 
 ## Quick start
 

@@ -19,7 +19,7 @@ quant was made from given weights.
 ## Commands
 
 ```bash
-pip install "mlcodec-gguf[hub]"                      # [hub] only for recipe and pull
+pip install "mlcodec-gguf[hub] @ git+https://github.com/sofffik/mlcodec-gguf"   # not on PyPI yet; [hub] only for recipe and pull
 mlcodec-gguf pack OUT.fdlg *.gguf --external original.safetensors --imatrix imatrix.dat
 mlcodec-gguf unpack OUT.fdlg DIR --external original.safetensors        # --name FILE for some of the files
 mlcodec-gguf info OUT.fdlg                                              # files it holds and files it needs
