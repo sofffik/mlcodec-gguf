@@ -818,7 +818,7 @@ def _pack(paths, out_path, threads, level, log, external, laws, imatrix=None, hi
     # laws="fast": the law of a K-type block (its scales and mins) is predicted from the STARTING point of the quantiser's
     # scale search (one pass a sub-block; `gq_lawcheap2` / `law_cheap_sm`) instead of by re-running the search (about
     # forty passes). The rebuild then never runs the search, which is nearly all of its time for K-types (measured on
-    # real files: 11-21 MB/s with the search, 207 MB/s for a file whose law happened to be stored; see
+    # real files: 11-21 MB/s with the search, 207 MB/s for a file whose law happened to be stored).
     # Price, measured on real tensors
     # the law costs 3.47-3.54 / 1.87-1.91 / 2.63-2.75 % of a
     # Q4_K / Q5_K / Q6_K file instead of 2.89-3.10 / 1.70-1.78 / 2.17-2.43 % (stored as it is 7.22-7.33 / 5.89-5.99 /
