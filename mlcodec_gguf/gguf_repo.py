@@ -80,7 +80,7 @@ LAWMASK = {"IQ2_XXS": 0xF0, "IQ3_XXS": 0xF0, "IQ1_S": 0x70}         # one-byte l
 # The law of a codebook block: step of a sub-block = d * (a0 + m * multiplier) * f, d an fp16, multiplier 0..15.
 # ty -> (sub-blocks, f, a0, m, c, largest multiplier). ggml starts its scale search of a sub-block at max|x| / (levels), so the step is
 # close to c * max|x| of the sub-block: measured c the same within 0.3 % over the tensors of a model
-#  The c here is only the fallback; the packer fits it per tensor ("lk").
+# The c here is only the fallback; the packer fits it per tensor ("lk").
 CBLAW = {"IQ2_XXS": (8, 0.25, 0.5, 1.0, 0.0207, 15), "IQ2_XS": (16, 0.25, 0.5, 1.0, 0.0226, 15), "IQ2_S": (16, 0.25, 0.5, 1.0, 0.0226, 15),
          "IQ3_XXS": (8, 0.5, 0.5, 1.0, 0.0164, 15), "IQ3_S": (8, 1.0, 1.0, 2.0, 0.0679, 15),
          "IQ1_S": (8, 1.0, 1.0, 2.0, 0.65, 7), "IQ1_M": (16, 1.0, 1.0, 2.0, 0.73, 7)}
@@ -788,7 +788,7 @@ def pack(paths, out_path, threads=None, level=1, log=print, external=(), laws="p
     imatrix: the importance-matrix file the quants were made with (llama.cpp's legacy format; many repositories ship
     it as imatrix.dat). It is kept inside the container. With it the law of a Q4_K / Q5_K / Q6_K tensor is predicted by
     the search ggml runs WHEN it has a matrix, which is another search than the plain one; measured on real files the
-    law is then 95-99.7 % exact  Each tensor's first chunk decides which of
+    law is then 95-99.7 % exact. Each tensor's first chunk decides which of
     the two searches predicts it."""
     here = os.path.realpath(out_path)
     for p in list(paths) + list(external or ()) + ([imatrix] if imatrix else []):
@@ -819,8 +819,8 @@ def _pack(paths, out_path, threads, level, log, external, laws, imatrix=None, hi
     # scale search (one pass a sub-block; `gq_lawcheap2` / `law_cheap_sm`) instead of by re-running the search (about
     # forty passes). The rebuild then never runs the search, which is nearly all of its time for K-types (measured on
     # real files: 11-21 MB/s with the search, 207 MB/s for a file whose law happened to be stored; see
-    #). Price, measured on real tensors
-    # : the law costs 3.47-3.54 / 1.87-1.91 / 2.63-2.75 % of a
+    # Price, measured on real tensors
+    # the law costs 3.47-3.54 / 1.87-1.91 / 2.63-2.75 % of a
     # Q4_K / Q5_K / Q6_K file instead of 2.89-3.10 / 1.70-1.78 / 2.17-2.43 % (stored as it is 7.22-7.33 / 5.89-5.99 /
     # 6.94-7.04 %); within 0.6 point of the full search; laws that cost nothing to predict (Q8_0, Q4_0, ...) are the
     # same either way. Container version 7 (`lawp` 2). unpack() needs no flag:

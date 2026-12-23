@@ -1714,7 +1714,7 @@ static void law_cheap_sm(int t, const float *x, uint16_t *v, float *sm) {
  * step is an addition. Which products are fused depends on the compiler, so the set is DATA: a 64-bit mask `fz`, one
  * bit a site (below), kept in the container for each tensor. fz = 0 is plain arithmetic. Every fused operation is
  * written out (__builtin_fmaf): this file compiles with contraction off and gives the same bits with every compiler.
- * Measured on real importance-matrix files : the whole Q4_K law of a block
+ * Measured on real importance-matrix files: the whole Q4_K law of a block
  * is reproduced for 95.1 % of the blocks with fz = 0 and 99.99 % with the mask found by search (FZ_GCC below).
  * Sites: 0 sum(x^2) of the block; 1 sigma2 + x^2 under the root; make_qkx3: 2 sum_x, 3 nearest_int of the first
  * rounding, 4 scale*L+min, 5 the error sum, 6 rmin+rdelta*is, 7 nearest_int in the step loop, 8 sum_l, 9 sum_l2,
