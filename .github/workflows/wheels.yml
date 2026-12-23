@@ -33,7 +33,7 @@ jobs:
       CIBW_SKIP: "*musllinux*"
       CIBW_ARCHS: native
       CIBW_ENVIRONMENT: PIP_PREFER_BINARY=1     # the test installs numpy: an older ready package, not a build from source
-      CIBW_TEST_REQUIRES: mlcodec>=0.2.13
+      CIBW_TEST_REQUIRES: mlcodec>=0.2.14
       CIBW_TEST_COMMAND: >-
         python -c "import os, runpy, sys; os.chdir(os.path.expanduser('~')); runpy.run_path(sys.argv[1], run_name='__main__')" "{project}/.github/wheel_check.py"
     steps:
@@ -64,3 +64,14 @@ jobs:
       - name: list the artifact file names
         run: |
           find artifacts -type f -printf '%f\n' | sort
+      - name: no library may need AVX-512
+        run: |
+          set -e
+          for w in artifacts/*win_amd64.whl artifacts/*x86_64.manylinux*.whl; do
+            d=$(mktemp -d); unzip -q "$w" -d "$d"
+            for f in $(find "$d" -name '*.dll' -o -name '*.so'); do
+              objdump -d "$f" > dis.txt; test "$(wc -l < dis.txt)" -gt 100
+              if grep -qE '%zmm|%k[1-7]' dis.txt; then echo "$(basename "$w") $(basename "$f"): AVX-512 found"; exit 1; fi
+              echo "$(basename "$w") $(basename "$f"): ok"
+            done
+          done

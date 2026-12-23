@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Store many GGUF quants as one small recipe, rebuild them byte for byte, and check where a quant comes from"
 dynamic = ["readme"]                # setup.py: README.md with full addresses, so that links and pictures work on PyPI
 requires-python = ">=3.8"
-dependencies = ["mlcodec>=0.2.13", "numpy", "zstandard"]
+dependencies = ["mlcodec>=0.2.14", "numpy", "zstandard"]
 authors = [{ name = "Sofia Budman" }]
 license = { text = "PolyForm-Noncommercial-1.0.0; commercial use needs a written licence (see LICENSE.md)" }
 keywords = ["gguf", "gguf compression", "llama.cpp", "quantization", "imatrix", "lossless compression", "model compression", "verify gguf", "reproducible quantization", "hugging face", "llm", "deduplication"]
