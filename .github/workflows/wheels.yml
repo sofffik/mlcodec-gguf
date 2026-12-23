@@ -1,0 +1,66 @@
+name: wheels
+
+on:
+  workflow_dispatch: {}
+  workflow_call: {}          # publish.yml builds the release packages with it
+  push:
+    branches:
+      - "wheels*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: wheel-${{ matrix.os }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x86_64
+          - os: ubuntu-24.04-arm
+            arch: aarch64
+          - os: macos-15-intel
+            arch: x86_64
+          - os: macos-15
+            arch: arm64
+          - os: windows-latest
+            arch: x86_64
+    env:
+      CIBW_BUILD: "cp312-*"
+      CIBW_SKIP: "*musllinux*"
+      CIBW_ARCHS: native
+      CIBW_ENVIRONMENT: PIP_PREFER_BINARY=1     # the test installs numpy: an older ready package, not a build from source
+      CIBW_TEST_REQUIRES: mlcodec>=0.2.13
+      CIBW_TEST_COMMAND: >-
+        python -c "import os, runpy, sys; os.chdir(os.path.expanduser('~')); runpy.run_path(sys.argv[1], run_name='__main__')" "{project}/.github/wheel_check.py"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install cibuildwheel
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "cibuildwheel==2.*"
+      - name: build and test wheels
+        run: python -m cibuildwheel --output-dir wheelhouse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.os }}-${{ matrix.arch }}
+          path: wheelhouse/*.whl
+
+  summary:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheel-*
+          path: artifacts
+          merge-multiple: true
+      - name: list the artifact file names
+        run: |
+          find artifacts -type f -printf '%f\n' | sort

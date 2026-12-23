@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" width="880" height="372" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">How verify checks a file</title>
+<desc id="d">verify makes every tensor again from the published weights and the importance matrix and compares every byte with the downloaded file. The answer is EXACT with exit code 0, DIFFERS with exit code 1 or INCOMPLETE with exit code 2. The metadata, such as the chat template and the tokenizer, is not checked.</desc>
+<style>@media (prefers-reduced-motion:no-preference){.fl{stroke-dasharray:7 5;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}@keyframes s1{0%,8%{opacity:1}11%,21%{opacity:.12}26%,100%{opacity:1}}.s1{animation:s1 8s infinite}@keyframes s2{0%,8%{opacity:1}11%,32%{opacity:.12}37%,100%{opacity:1}}.s2{animation:s2 8s infinite}@keyframes s3{0%,8%{opacity:1}11%,43%{opacity:.12}48%,100%{opacity:1}}.s3{animation:s3 8s infinite}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker></defs>
+<rect x="1" y="1" width="878" height="370" rx="10" fill="#0d1117" stroke="#3d444d"/>
+<rect x="24" y="40" width="210" height="56" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="129" y="64" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Downloaded quant</text>
+<text x="129" y="81" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">model-Q4_K_M.gguf</text>
+<rect x="24" y="124" width="210" height="56" rx="6" fill="#0c2d52" stroke="#4493f8"/>
+<text x="129" y="148" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Published weights</text>
+<text x="129" y="165" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">model.safetensors</text>
+<rect x="24" y="208" width="210" height="56" rx="6" fill="#0c2d52" stroke="#4493f8"/>
+<text x="129" y="232" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Importance matrix</text>
+<text x="129" y="249" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">if the file was made with one</text>
+<g class="s1">
+<rect x="312" y="124" width="180" height="56" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="402" y="147" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Make every tensor</text>
+<text x="402" y="166" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">again</text>
+</g>
+<g class="s2">
+<rect x="312" y="40" width="180" height="56" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="402" y="72.5" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Compare every byte</text>
+</g>
+<path class="fl" d="M234 152 H310" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M234 236 H402 V182" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M402 124 V98" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M234 68 H310" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<g class="s3">
+<rect x="590" y="24" width="266" height="56" rx="6" fill="#12361f" stroke="#3fb950"/>
+<text x="723" y="48" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">EXACT, exit code 0</text>
+<text x="723" y="65" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">its tensors come from these weights</text>
+</g>
+<g class="s3">
+<rect x="590" y="96" width="266" height="56" rx="6" fill="#25171c" stroke="#f85149"/>
+<text x="723" y="120" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">DIFFERS, exit code 1</text>
+<text x="723" y="137" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">other weights, matrix, build or a change</text>
+</g>
+<g class="s3">
+<rect x="590" y="168" width="266" height="56" rx="6" fill="#3d2010" stroke="#db6d28"/>
+<text x="723" y="192" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">INCOMPLETE, exit code 2</text>
+<text x="723" y="209" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">some tensors could not be checked</text>
+</g>
+<path class="fl" d="M492 68 H540 V52 H588" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M492 68 H540 V124 H588" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M492 68 H540 V196 H588" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M24 292 H856" stroke="#3d444d"/>
+<text x="24" y="320" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="start">Not checked: the chat template, the tokenizer and the other metadata.</text>
+<text x="24" y="344" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">EXACT says where the numbers come from. It does not say that the model is safe. DIFFERS is not proof of tampering.</text>
+</svg>

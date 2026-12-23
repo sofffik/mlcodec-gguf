@@ -1,0 +1,3 @@
+tests/data/** -text
+*.gguf -text
+*.fdlg -text

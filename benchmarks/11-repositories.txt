@@ -1,0 +1,23 @@
+11 public GGUF repositories, the original float weights named as the reference and not counted. Runs of 2026-12-03 on GitHub-hosted
+Linux machines. Every rebuild was compared by SHA-256. Copied from the logs on the dev branch (research/codec_free).
+
+First run (column '+upstr %' is mlcodec with the original weights):
+
+repository                                               GB files |   Xet % run 6 %   now % +upstr % | paired      MB/s | rebuild / note
+handy-computer/Qwen3-ASR-1.7B-gguf                    14.89     6 |   90.43   18.90   18.19    0.03 | 707/709       66 | EXACT 
+unsloth/Qwen3.5-0.8B-GGUF                             14.08    25 |   47.94   12.37    9.32    1.28 | 393/474       82 | EXACT 
+prism-ml/Ternary-Bonsai-2-9B-gguf                     12.77     7 |   79.16   66.24   66.19   61.47 | 332/844      121 | EXACT 
+turintech/gemma-4-E2B-it-Artemis-GGUF                 10.46     8 |   67.76   47.83   33.00    3.78 | 1607/1993     45 | EXACT 
+peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF              9.54     4 |   82.74   45.95   41.97    1.89 | 290/722       28 | EXACT 
+CompendiumLabs/bge-large-en-v1.5-gguf                  2.57     4 |   81.43   22.14   21.93    0.02 | 389/389      243 | EXACT 
+HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced   7.81     3 |   98.69   95.29   95.29   78.83 | 233/719       56 | EXACT 
+Qwen/Qwen2.5-1.5B-Instruct-GGUF                       13.32     9 |   80.70   22.80   22.60   15.87 | 115/339       60 | EXACT 
+openbmb/MiniCPM5-2B-GGUF                               9.28     3 |   99.91   46.30   45.84    0.03 | 381/381       90 | EXACT 
+ccore/Qwen3.5-4B-3D-Coder                              7.87     3 |   98.66   64.17   62.22   55.72 | 317/724       43 | EXACT 
+Serveurperso/OmniVoice-GGUF                            6.40     8 |   88.88   38.87   38.71    0.28 | 797/798      168 | EXACT 
+
+Later runs with newer code, from the notes in PREDICTION_imxlaw.md:
+Qwen/Qwen2.5-1.5B-Instruct-GGUF     15.87 -> 5.53 -> 1.57 %
+prism-ml/Ternary-Bonsai-2-9B-gguf   61.47 -> 33.91 %   (run 47124047458, rebuild exact)
+
+Together: 108.99 GB, mlcodec 14.55 %, Hugging Face Xet 81.27 %.

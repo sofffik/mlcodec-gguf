@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Publishing a recipe and pulling the files</title>
+<desc id="d">The uploader runs recipe on the quant files and names the weights repository. The result is a small folder with model.fdlg and mlcodec.json, which the uploader puts on the Hugging Face Hub. The reader runs pull. It downloads the small folder and the weights named by repository, commit and SHA-256, and rebuilds the quant files byte for byte.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs>
+<rect x="1" y="1" width="878" height="398" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="24" y="24" width="236" height="312" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="4 4"/>
+<text x="142" y="50" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Uploader</text>
+<rect x="322" y="24" width="236" height="312" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="4 4"/>
+<text x="440" y="50" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Hugging Face Hub</text>
+<rect x="620" y="24" width="236" height="312" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="4 4"/>
+<text x="738" y="50" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Reader</text>
+<rect x="44" y="68" width="196" height="56" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="142" y="92" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">Quant files</text>
+<text x="142" y="109" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">and the importance matrix</text>
+<rect x="44" y="162" width="196" height="44" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="142" y="188.5" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">mlcodec-gguf recipe</text>
+<rect x="44" y="244" width="196" height="72" rx="6" fill="#fff8c5" stroke="#9a6700"/>
+<text x="142" y="267.5" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Small folder</text>
+<text x="142" y="284.5" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">model.fdlg</text>
+<text x="142" y="301.5" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">mlcodec.json</text>
+<path d="M142 124 V160" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M142 206 V242" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="342" y="68" width="196" height="72" rx="6" fill="#ddf4ff" stroke="#0969da"/>
+<text x="440" y="91.5" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">Weights repository</text>
+<text x="440" y="108.5" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">named by commit</text>
+<text x="440" y="125.5" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">and SHA-256</text>
+<rect x="342" y="244" width="196" height="72" rx="6" fill="#fff8c5" stroke="#9a6700"/>
+<text x="440" y="276" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Recipe repository</text>
+<text x="440" y="293" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">the small folder</text>
+<path d="M240 280 H340" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="291" y="270" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">upload</text>
+<path d="M342 118 H291 V184 H242" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="640" y="162" width="196" height="44" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="738" y="188.5" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">mlcodec-gguf pull</text>
+<rect x="640" y="68" width="196" height="56" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="738" y="92" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">The same quant files</text>
+<text x="738" y="109" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">byte for byte</text>
+<path d="M538 104 H589 V176 H638" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M538 280 H589 V192 H638" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M738 162 V126" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="738" y="270" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">Recipe and weights are checked</text>
+<text x="738" y="287" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">by SHA-256 before use</text>
+<text x="24" y="368" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">mlcodec-gguf recipe uploads nothing. You upload the folder yourself. The reader downloads the weights once for all quants of the model.</text>
+</svg>

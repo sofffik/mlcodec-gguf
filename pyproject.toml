@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61", "wheel", "ziglang; sys_platform == 'win32'"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlcodec-gguf"
+version = "0.1.0"
+description = "Store many GGUF quants as one small recipe, rebuild them byte for byte, and check where a quant comes from"
+dynamic = ["readme"]                # setup.py: README.md with full addresses, so that links and pictures work on PyPI
+requires-python = ">=3.8"
+dependencies = ["mlcodec>=0.2.13", "numpy", "zstandard"]
+authors = [{ name = "Sofia Budman" }]
+license = { text = "PolyForm-Noncommercial-1.0.0; commercial use needs a written licence (see LICENSE.md)" }
+keywords = ["gguf", "gguf compression", "llama.cpp", "quantization", "imatrix", "lossless compression", "model compression", "verify gguf", "reproducible quantization", "hugging face", "llm", "deduplication"]
+classifiers = [
+    "License :: Free for non-commercial use",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Topic :: System :: Archiving :: Compression",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+]
+
+[project.urls]
+Homepage = "https://github.com/sofffik/mlcodec-gguf"
+Documentation = "https://github.com/sofffik/mlcodec-gguf/blob/main/docs/getting-started.md"
+Issues = "https://github.com/sofffik/mlcodec-gguf/issues"
+
+[project.optional-dependencies]
+hub = ["huggingface_hub"]
+gpu = ["cupy-cuda12x[ctk]"]
+
+[project.scripts]
+mlcodec-gguf = "mlcodec_gguf.__main__:main"
+
+[tool.setuptools]
+packages = ["mlcodec_gguf"]
+
+[tool.setuptools.package-data]
+mlcodec_gguf = ["_lib/*"]

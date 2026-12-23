@@ -1,0 +1,24 @@
+Seven whole repositories, original float weights and importance matrix named. The weights are not counted in the sizes, the matrix is inside
+the container. Runs of 2026-12-03 on GitHub-hosted Linux machines with 4 processors; every file was compared after the rebuild.
+'before' is an older version of the package. Copied from the logs on the dev branch (research/codec_free/imx_results).
+
+case 5: mradermacher/Qwen2.5-Coder-0.5B-Instruct-i1-GGUF | 24 files, 8.57 GB, downloaded in 41 s | build 0.2.11
+IQREPO case 5: 8.57 GB | before 3.85 % (pack 80 MB/s) -> now 0.04 % | pack 22 MB/s, rebuild 49 MB/s | byte-identical 24 of 24 | 4 cpus
+
+case 6: mradermacher/Qwen2.5-Coder-1.5B-Instruct-i1-GGUF | 24 files, 19.27 GB, downloaded in 81 s | build 0.2.11
+IQREPO case 6: 19.27 GB | before 15.66 % (pack 38 MB/s) -> now 0.04 % | pack 7 MB/s, rebuild 13 MB/s | byte-identical 24 of 24 | 4 cpus
+
+case 7: mradermacher/SmolLM2-1.7B-Instruct-i1-GGUF | 24 files, 20.12 GB, downloaded in 181 s | build 0.2.11
+IQREPO case 7: 20.12 GB | before 17.57 % (pack 54 MB/s) -> now 0.03 % | pack 10 MB/s, rebuild 18 MB/s | byte-identical 24 of 24 | 4 cpus
+
+case 11: bartowski/Qwen2.5-1.5B-Instruct-GGUF | 24 files, 25.28 GB, downloaded in 150 s | build 0.2.11
+IQREPO case 11: 25.28 GB | before 4.98 % (pack 61 MB/s) -> now 0.03 % | pack 18 MB/s, rebuild 35 MB/s | byte-identical 24 of 24 | 4 cpus
+
+case 12: unsloth/Qwen3.5-0.8B-GGUF | 22 files, 13.26 GB, downloaded in 111 s | build 0.2.11
+IQREPO case 12: 13.26 GB | before 4.35 % (pack 68 MB/s) -> now 0.15 % | pack 14 MB/s, rebuild 36 MB/s | byte-identical 22 of 22 | 4 cpus
+
+case 13: bartowski/Qwen2.5-0.5B-Instruct-GGUF | 24 files, 9.85 GB, downloaded in 79 s | build 0.2.11
+IQREPO case 13: 9.85 GB | before 1.32 % (pack 93 MB/s) -> now 0.04 % | pack 33 MB/s, rebuild 79 MB/s | byte-identical 24 of 24 | 4 cpus
+
+case 14: bartowski/SmolLM2-360M-Instruct-GGUF | 23 files, 6.48 GB, downloaded in 35 s | build 0.2.11
+IQREPO case 14: 6.48 GB | before 1.30 % (pack 67 MB/s) -> now 0.04 % | pack 23 MB/s, rebuild 66 MB/s | byte-identical 23 of 23 | 4 cpus

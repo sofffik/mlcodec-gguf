@@ -1,0 +1,25 @@
+# mlcodec-gguf
+
+> Stores quantised GGUF files (llama.cpp) as small recipes against the original weights and rebuilds them byte for byte, checked by SHA-256.
+> Also checks whether a downloaded quant was made from given weights. Free for personal, research and noncommercial use (PolyForm
+> Noncommercial 1.0.0); commercial use needs a written licence from the author, Sofia Budman; companies may evaluate it free for 60 days.
+
+Install: `pip install mlcodec-gguf`. Pack: `mlcodec-gguf pack quants.fdlg *.gguf --external original.safetensors --imatrix imatrix.dat`.
+Rebuild: `mlcodec-gguf unpack quants.fdlg out --external original.safetensors`. Check: `mlcodec-gguf verify FILE.gguf --weights original.safetensors`.
+
+Measured, every file identical after the rebuild; the original weights are not counted in the sizes:
+- seven whole repositories with weights and importance matrix: 0.03-0.15 % of their size
+- 11 public repositories, 109 GB, with weights only: 14.6 % together, eight at 0.02-3.8 %, three at 34, 56 and 79 %; Hugging Face Xet 81.3 %
+- without the original weights: 41-44 % for three quants of a model
+- verify: 24 of 24 real files confirmed, up to 7B parameters
+
+## Docs
+
+- [README](README.md): what it does, when to use it, limits
+- [Getting started](docs/getting-started.md): a first example without downloads
+- [How-to guides](docs/how-to.md): keep many quants, check a download, publish a recipe, build on demand, repeat an experiment
+- [Commands](docs/commands.md): options and exit codes
+- [Python](docs/python.md): functions
+- [Limits](docs/limits.md) and [questions](docs/faq.md)
+- [Measurements](docs/measurements.md): sizes, speed, credit and prior art
+- [Notes for coding agents](AGENTS.md)

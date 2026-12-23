@@ -1,0 +1,6 @@
+# the source package carries what pip needs to build the native library; built libraries do not belong in it
+include build_lib.py
+recursive-include src_c *.c *.h
+include LICENSE.md COMMERCIAL.md AUTHORS CHANGELOG.md
+recursive-include tests *.py
+prune .github

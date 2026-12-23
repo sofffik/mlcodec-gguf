@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">How a GGUF recipe is made and used</title>
+<desc id="d">Packing: mlcodec-gguf runs the quantiser again on the original weights, compares the result with the quant files and stores only what differs. Unpacking: it runs the quantiser on the same weights, applies the stored differences and checks the SHA-256. The files come back byte for byte.</desc>
+<style>@media (prefers-reduced-motion:no-preference){.fl{stroke-dasharray:7 5;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}@keyframes s1{0%,8%{opacity:1}11%,21%{opacity:.12}26%,100%{opacity:1}}.s1{animation:s1 8s infinite}@keyframes s2{0%,8%{opacity:1}11%,32%{opacity:.12}37%,100%{opacity:1}}.s2{animation:s2 8s infinite}@keyframes s3{0%,8%{opacity:1}11%,43%{opacity:.12}48%,100%{opacity:1}}.s3{animation:s3 8s infinite}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker></defs>
+<rect x="1" y="1" width="878" height="418" rx="10" fill="#0d1117" stroke="#3d444d"/>
+<text x="24" y="34" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start">Pack</text>
+<rect x="24" y="52" width="190" height="50" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="119" y="73" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Quant files</text>
+<text x="119" y="90" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">Q4_K_M, Q6_K, IQ4_XS</text>
+<rect x="24" y="122" width="190" height="50" rx="6" fill="#0c2d52" stroke="#4493f8"/>
+<text x="119" y="143" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Original weights</text>
+<text x="119" y="160" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">and the importance matrix</text>
+<g class="s1">
+<rect x="274" y="76" width="270" height="72" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="409" y="108" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Run the quantiser again</text>
+<text x="409" y="125" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">and compare with the quant files</text>
+</g>
+<g class="s2">
+<rect x="620" y="76" width="236" height="72" rx="6" fill="#3d2010" stroke="#db6d28"/>
+<text x="738" y="99.5" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Recipe</text>
+<text x="738" y="116.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">settings, the few differences,</text>
+<text x="738" y="133.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">the matrix, SHA-256 of every file</text>
+</g>
+<path class="fl" d="M214 77 H244 V98 H272" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M214 147 H244 V126 H272" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M544 112 H618" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M24 200 H856" stroke="#3d444d"/>
+<text x="24" y="234" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start">Unpack</text>
+<rect x="24" y="252" width="190" height="50" rx="6" fill="#3d2010" stroke="#db6d28"/>
+<text x="119" y="281.5" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Recipe</text>
+<rect x="24" y="322" width="190" height="50" rx="6" fill="#0c2d52" stroke="#4493f8"/>
+<text x="119" y="343" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">The same weights</text>
+<text x="119" y="360" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">checked by SHA-256</text>
+<g class="s1">
+<rect x="274" y="276" width="210" height="72" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="379" y="308" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">Run the quantiser again</text>
+<text x="379" y="325" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">and apply the differences</text>
+</g>
+<g class="s2">
+<rect x="530" y="276" width="130" height="72" rx="6" fill="#151b23" stroke="#656c76"/>
+<text x="595" y="307" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">Compare</text>
+<text x="595" y="326" font-size="15" font-weight="400" fill="#f0f6fc" text-anchor="middle">SHA-256</text>
+</g>
+<g class="s3">
+<rect x="706" y="276" width="150" height="72" rx="6" fill="#12361f" stroke="#3fb950"/>
+<text x="781" y="308" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="middle">The same files</text>
+<text x="781" y="325" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">byte for byte</text>
+</g>
+<path class="fl" d="M214 277 H244 V298 H272" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M214 347 H244 V326 H272" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M484 312 H528" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<path class="fl" d="M660 312 H704" fill="none" stroke="#9198a1" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="24" y="400" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">The original weights are not inside the recipe. Keep them, or know where to get exactly the same file.</text>
+</svg>

@@ -1,0 +1,38 @@
+mode gp job 1 | 2026-12-03T11:13:54Z | 4 cpus |  AMD EPYC 7763 64-Core Processor | Python 3.12.16 | free GB: /   87G /mnt   87G
+mlcodec 0.2.11 integer coder True
+ggufpacker 0.5.0 | Version: 0.5.0 License: MIT 
+case 1: bartowski/Llama-3.2-1B-Instruct-GGUF | 18 GGUF files + the matrix, 17157953114 bytes = 17.158 GB, downloaded in 119 s | 0 files differ from the Hub's sha256 (must be 0) | mlcodec 0.2.11 | 4 cpus
+llama-quantize b3821: official binary runs here (probe Q8_0 in 4 s)
+llama-quantize: official release binary llama-b3821-bin-ubuntu-x64.zip | sha256 c54bce0331d236e0
+ggufpacker stats:
+FILE                                  ORIGINAL  PLAN               STORED  RECIPE    
+-----------------------------------  ---------  --------------  ---------  ----------
+Llama-3.2-1B-Instruct-f16.gguf         2.3 GiB  blob (source)     1.8 GiB            
+Llama-3.2-1B-Instruct.imatrix          1.3 MiB  blob (imatrix)  828.7 KiB            
+Llama-3.2-1B-Instruct-IQ3_M.gguf     626.8 MiB  exact             1.8 MiB  IQ3_M     
+Llama-3.2-1B-Instruct-IQ4_XS.gguf    708.7 MiB  exact             1.8 MiB  IQ4_XS    
+Llama-3.2-1B-Instruct-Q3_K_L.gguf    698.6 MiB  exact             1.8 MiB  Q3_K_L    
+Llama-3.2-1B-Instruct-Q3_K_XL.gguf   759.3 MiB  exact             1.8 MiB  Q3_K_L+ovr
+Llama-3.2-1B-Instruct-Q4_0.gguf      737.2 MiB  exact             1.8 MiB  Q4_0      
+Llama-3.2-1B-Instruct-Q4_0_4_4.gguf  735.2 MiB  exact             1.8 MiB  Q4_0_4_4  
+Llama-3.2-1B-Instruct-Q4_0_4_8.gguf  735.2 MiB  exact             1.8 MiB  Q4_0_4_8  
+Llama-3.2-1B-Instruct-Q4_0_8_8.gguf  735.2 MiB  exact             1.8 MiB  Q4_0_8_8  
+Llama-3.2-1B-Instruct-Q4_K_L.gguf    830.9 MiB  exact             1.8 MiB  Q4_K_M+ovr
+Llama-3.2-1B-Instruct-Q4_K_M.gguf    770.3 MiB  exact             1.8 MiB  Q4_K_M    
+Llama-3.2-1B-Instruct-Q4_K_S.gguf    739.7 MiB  exact             1.8 MiB  Q4_K_S    
+Llama-3.2-1B-Instruct-Q5_K_L.gguf    929.9 MiB  exact             1.8 MiB  Q5_K_M+ovr
+Llama-3.2-1B-Instruct-Q5_K_M.gguf    869.3 MiB  exact             1.8 MiB  Q5_K_M    
+Llama-3.2-1B-Instruct-Q5_K_S.gguf    851.2 MiB  exact             1.8 MiB  Q5_K_S    
+Llama-3.2-1B-Instruct-Q6_K.gguf      974.5 MiB  exact             1.8 MiB  Q6_K      
+Llama-3.2-1B-Instruct-Q6_K_L.gguf      1.0 GiB  exact             1.8 MiB  Q6_K+ovr  
+Llama-3.2-1B-Instruct-Q8_0.gguf        1.2 GiB  exact             1.8 MiB  Q8_0      
+
+19 files: 16.0 GiB -> 1.8 GiB, 8.9x   (manifest 13.0 KiB)
+largest pack members: blobs/2c7f8b23f53cce3bb3b3a19fb810434838d1d89e48d9f7ae26fcdbb29319af27 1899.6 MB; blobs/dc0c19664e27eaf3878c1ae70e6fb3dc59763b97a86148491213e8a79f2877d1 1.9 MB; blobs/906d0365222cff9dd073fbb89a6eedc787681ad026441270e67e8f442fa2028c 1.9 MB; blobs/6ff00cf09ed0c292a681dac26250969c8466d6cb9ca74e6f011d2f609b189caf 1.9 MB; blobs/47cb001c187143cd3f3486bb510c54c56809ff470741ceb2e99891a8c851248f 1.9 MB; blobs/65345f1b05ed0c78cbc27657950203b9a25059865216f5ec0628adcd7c657a99 1.9 MB
+GP case 1 ggufpacker ggufpacker 0.5.0: 19 files 17.158 GB -> 1.933 GB = 11.26 % | pack 881 s (19 MB/s), rebuild 715 s (24 MB/s) | sha256-identical 19 of 19
+GP case 1 mlcodec float file inside: 18 files 17.158 GB -> 1.668 GB = 9.72 % | pack 889 s (19 MB/s), rebuild 468 s (37 MB/s) | sha256-identical 18 of 18 | the matrix is inside the container (1314426 bytes of it) | float file at 67.16 % of itself
+GP case 1 mlcodec upstream safetensors named outside: 18 files 17.158 GB -> 0.005 GB = 0.03 % | pack 933 s (18 MB/s), rebuild 483 s (35 MB/s) | sha256-identical 18 of 18 | the matrix is inside the container (1314426 bytes of it) | float file at 0.08 % of itself
+GP case 1 float file F16 tensors 2.471 GB: ours, this build 67.31 % | zstd -19 76.33 % | ours on the same values read as bfloat16 66.29 % (computed for the format; 0.0000 % of values are not bfloat16 values and are charged 6 bytes each) | low three bits zero in 99.82 % of values | compact encode 616 MB/s
+GP case 1 float file: the change would move the whole repository by 0.15 points of raw
+GP case 1 SUMMARY bartowski/Llama-3.2-1B-Instruct-GGUF, 17.158 GB: ggufpacker 11.26 % | mlcodec float inside 9.72 % | mlcodec upstream outside 0.03 %
+FILES: gp_case1.jsonl result.txt 

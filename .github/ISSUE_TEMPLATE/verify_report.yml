@@ -1,0 +1,33 @@
+name: gguf-verify says DIFFERS on a file I trust
+description: Helps to find quantiser builds and inputs that mlcodec does not know yet
+labels: [gguf-verify]
+body:
+  - type: input
+    id: quant
+    attributes:
+      label: The quant
+      description: Repository, commit and file name
+    validations:
+      required: true
+  - type: input
+    id: weights
+    attributes:
+      label: The weights
+      description: Repository and commit
+    validations:
+      required: true
+  - type: input
+    id: matrix
+    attributes:
+      label: The importance matrix
+      description: Repository, commit and file name, or "none"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Output or JSON report
+      description: Look through the report first. It holds file names, but no folders.
+      render: text
+    validations:
+      required: true

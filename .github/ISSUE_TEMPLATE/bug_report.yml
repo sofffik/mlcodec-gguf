@@ -1,0 +1,33 @@
+name: Bug report
+description: Something does not work or a restored file is different
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, what came instead? Paste the command and the whole error message.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest example
+      description: Commands or Python code. For public models, name the repository, the commit and the file.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: mlcodec, Python, operating system and processor. For --gpu also the GPU, the driver and CuPy.
+    validations:
+      required: true
+  - type: dropdown
+    id: bytes
+    attributes:
+      label: Did a restored file have other bytes?
+      options: ["No", "Yes", "I do not know"]
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+# Llama-3.2-1B-Instruct, bartowski's Q4_K_M + Q6_K + IQ4_XS (2,573 MB) against the original bf16 weights and his importance matrix.
+# dev = the code before the faster CPU search, new = 0.2.13 (development version). restore = the better of two runs. Lines copied from the raw logs.
+
+== Linux x86_64 Model name:                              Intel(R) Xeon(R) 6975P-C cores 4
+dev hints False size 0.1566 % of 2573 MB, sha 91ced9fb841b, pack 148 s, restore 51.7 s = 49.7 MB/s, identical True
+new hints False size 0.1566 % of 2573 MB, sha 91ced9fb841b, pack 118 s, restore 25.9 s = 99.3 MB/s, identical True
+FINISHED
+
+== Linux aarch64 Model name:                              Neoverse-N2 cores 4
+dev hints False size 0.1566 % of 2573 MB, sha 91ced9fb841b, pack 374 s, restore 98.5 s = 26.1 MB/s, identical True
+new hints False size 0.1566 % of 2573 MB, sha 91ced9fb841b, pack 128 s, restore 29.8 s = 86.4 MB/s, identical True
+FINISHED

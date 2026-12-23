@@ -1,0 +1,44 @@
+mode gp job 2 | 2026-12-03T11:13:53Z | 4 cpus |  AMD EPYC 7763 64-Core Processor | Python 3.12.16 | free GB: /   87G /mnt   87G
+mlcodec 0.2.11 integer coder True
+ggufpacker 0.5.0 | Version: 0.5.0 License: MIT 
+case 2: bartowski/Qwen2.5-1.5B-Instruct-GGUF | 24 GGUF files + the matrix, 25277218982 bytes = 25.277 GB, downloaded in 142 s | 0 files differ from the Hub's sha256 (must be 0) | mlcodec 0.2.11 | 4 cpus
+llama-quantize b3772: official binary runs here (probe Q8_0 in 4 s)
+llama-quantize: official release binary llama-b3772-bin-ubuntu-x64.zip | sha256 7efafdc4ccce0fbe
+ggufpacker stats:
+FILE                                  ORIGINAL  PLAN             STORED  RECIPE    
+-----------------------------------  ---------  --------------  -------  ----------
+Qwen2.5-1.5B-Instruct-f16.gguf         2.9 GiB  blob (source)   2.2 GiB            
+Qwen2.5-1.5B-Instruct.imatrix          1.9 MiB  blob (imatrix)  1.4 MiB            
+Qwen2.5-1.5B-Instruct-IQ2_M.gguf     573.2 MiB  exact           1.5 MiB  IQ2_M     
+Qwen2.5-1.5B-Instruct-IQ3_M.gguf     740.7 MiB  exact           1.5 MiB  IQ3_M     
+Qwen2.5-1.5B-Instruct-IQ3_XS.gguf    697.8 MiB  exact           1.5 MiB  IQ3_XS    
+Qwen2.5-1.5B-Instruct-IQ4_XS.gguf    854.2 MiB  exact           1.5 MiB  IQ4_XS    
+Qwen2.5-1.5B-Instruct-Q2_K.gguf      645.0 MiB  exact           1.5 MiB  Q2_K      
+Qwen2.5-1.5B-Instruct-Q2_K_L.gguf    698.9 MiB  exact           1.5 MiB  Q2_K+ovr  
+Qwen2.5-1.5B-Instruct-Q3_K_L.gguf    839.4 MiB  exact           1.5 MiB  Q3_K_L    
+Qwen2.5-1.5B-Instruct-Q3_K_M.gguf    786.0 MiB  exact           1.5 MiB  Q3_K_M    
+Qwen2.5-1.5B-Instruct-Q3_K_S.gguf    725.7 MiB  exact           1.5 MiB  Q3_K_S    
+Qwen2.5-1.5B-Instruct-Q3_K_XL.gguf   893.3 MiB  exact           1.5 MiB  Q3_K_L+ovr
+Qwen2.5-1.5B-Instruct-Q4_0.gguf      894.1 MiB  exact           1.5 MiB  Q4_0      
+Qwen2.5-1.5B-Instruct-Q4_0_4_4.gguf  891.6 MiB  exact           1.5 MiB  Q4_0_4_4  
+Qwen2.5-1.5B-Instruct-Q4_0_4_8.gguf  891.6 MiB  exact           1.5 MiB  Q4_0_4_8  
+Qwen2.5-1.5B-Instruct-Q4_0_8_8.gguf  891.6 MiB  exact           1.5 MiB  Q4_0_8_8  
+Qwen2.5-1.5B-Instruct-Q4_K_L.gguf    994.3 MiB  exact           1.5 MiB  Q4_K_M+ovr
+Qwen2.5-1.5B-Instruct-Q4_K_M.gguf    940.4 MiB  exact           1.5 MiB  Q4_K_M    
+Qwen2.5-1.5B-Instruct-Q4_K_S.gguf    896.8 MiB  exact           1.5 MiB  Q4_K_S    
+Qwen2.5-1.5B-Instruct-Q5_K_L.gguf      1.1 GiB  exact           1.5 MiB  Q5_K_M+ovr
+Qwen2.5-1.5B-Instruct-Q5_K_M.gguf      1.0 GiB  exact           1.5 MiB  Q5_K_M    
+Qwen2.5-1.5B-Instruct-Q5_K_S.gguf      1.0 GiB  exact           1.5 MiB  Q5_K_S    
+Qwen2.5-1.5B-Instruct-Q6_K.gguf        1.2 GiB  exact           1.5 MiB  Q6_K      
+Qwen2.5-1.5B-Instruct-Q6_K_L.gguf      1.2 GiB  exact           1.5 MiB  Q6_K+ovr  
+Qwen2.5-1.5B-Instruct-Q8_0.gguf        1.5 GiB  exact           1.5 MiB  Q8_0      
+
+25 files: 23.5 GiB -> 2.2 GiB, 10.5x   (manifest 17.1 KiB)
+largest pack members: blobs/8da9d2a368e13e6791d2fef3895660fca2b42b06e77d60c8fe9054de3d153c6b 2365.9 MB; blobs/5994387963f2b06e9d457d70ed198a9eb8088757681d4e0c77dbda23a7811af9 1.5 MB; blobs/024039e90c5e31be4f7a2189159dd1c19bf52ec558ce4669c31076f3d3cea7fb 1.5 MB; blobs/43a237a6476234a400ee853fcdc6605e3411dcdebfec11255c44532846d54ce9 1.5 MB; blobs/c74a30641745167b2ea662004a61bdcdae4157e5211aae0b88e050350615cc4d 1.5 MB; blobs/948f546e9c4e1b9e5fae1c1a9a613768984c61b006d47ecb794798d3dc3fbdc9 1.5 MB
+GP case 2 ggufpacker ggufpacker 0.5.0: 25 files 25.277 GB -> 2.403 GB = 9.51 % | pack 1691 s (15 MB/s), rebuild 1436 s (18 MB/s) | sha256-identical 25 of 25
+GP case 2 mlcodec float file inside: 24 files 25.277 GB -> 2.086 GB = 8.25 % | pack 1696 s (15 MB/s), rebuild 842 s (30 MB/s) | sha256-identical 24 of 24 | the matrix is inside the container (2042214 bytes of it) | float file at 67.26 % of itself
+GP case 2 mlcodec upstream safetensors named outside: 24 files 25.277 GB -> 0.007 GB = 0.03 % | pack 1773 s (14 MB/s), rebuild 892 s (28 MB/s) | sha256-identical 24 of 24 | the matrix is inside the container (2042214 bytes of it) | float file at 0.05 % of itself
+GP case 2 float file F16 tensors 3.087 GB: ours, this build 67.36 % | zstd -19 76.32 % | ours on the same values read as bfloat16 66.28 % (computed for the format; 0.0000 % of values are not bfloat16 values and are charged 6 bytes each) | low three bits zero in 99.87 % of values | compact encode 533 MB/s
+GP case 2 float file: the change would move the whole repository by 0.13 points of raw
+GP case 2 SUMMARY bartowski/Qwen2.5-1.5B-Instruct-GGUF, 25.277 GB: ggufpacker 9.51 % | mlcodec float inside 8.25 % | mlcodec upstream outside 0.03 %
+FILES: gp_case2.jsonl result.txt 

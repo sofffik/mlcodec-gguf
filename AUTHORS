@@ -1,0 +1,10 @@
+mlcodec-gguf: quantised GGUF files as small recipes
+
+Author and copyright holder:
+  Sofia Budman
+
+Design and implementation of the container, the search for the quantiser's settings, the C library, the tests and the benchmarks (2026).
+The quantiser search follows ggml (MIT), see LICENSE.md.
+
+AI assistance (Claude, Anthropic) was used for parts of the implementation, testing and measurement,
+under the author's direction.

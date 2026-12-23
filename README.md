@@ -1,0 +1,124 @@
+# mlcodec-gguf
+
+**Keep many GGUF quants of a model as one small recipe. Get every file back byte for byte. Check where a downloaded quant comes from.**
+
+[![Licence: PolyForm Noncommercial](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-blue.svg)](LICENSE.md)
+![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
+![Linux, macOS, Windows](https://img.shields.io/badge/system-Linux%20%7C%20macOS%20%7C%20Windows-blue.svg)
+
+A quant such as `Q4_K_M` is computed from the original weights of a model by llama.cpp's quantiser. mlcodec-gguf repeats this computation,
+compares the result with the real file, and stores only what differs. Later it computes the file again and checks its SHA-256.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/gguf-overview-dark.svg">
+  <img src="docs/images/gguf-overview-light.svg" width="880" alt="Pack: the quantiser runs again on the original weights, the result is compared with the quant files, and the differences are stored as a recipe. Unpack: the quantiser runs on the same weights, the differences are applied, the SHA-256 is checked, and the same files come back.">
+</picture>
+
+## What it saves
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/gguf-storage-dark.svg">
+  <img src="docs/images/gguf-storage-light.svg" width="880" alt="Llama-3.2-1B-Instruct. With the original weights and the matrix at hand, Q4_K_M and Q6_K go from 1829.5 MB to 4.0 MB, 0.22 percent. Without the weights, Q4_K_M, Q5_K_M and Q6_K together need 41.3 percent of 2.74 GB.">
+</picture>
+
+| You have | Measured on | Stored |
+|---|---|---|
+| Original weights and importance matrix | 7 whole repositories, 6.5-25.3 GB each | **0.03-0.15 %** |
+| Original weights | 11 public repositories, 109 GB | **14.6 %** together: eight at 0.02-3.8 %, three at 34, 56 and 79 % |
+| No original weights | three quants of each of three models | 41-44 % |
+
+The original weights are not counted: you need them again to unpack. Every file of these runs came back identical.
+Tables, machines and raw logs: [Sizes and speed](docs/measurements.md).
+
+## When to use it, and when not to
+
+| Use it | Do not use it |
+|---|---|
+| You keep the original weights and many quants of them | You have one quant and no original weights |
+| You publish many quants and want to upload little | The original weights may change or disappear |
+| You want to know whether a download was made from the published weights | You want to know whether a model is safe: the chat template and the tokenizer are not checked |
+| You want to repeat an old experiment on exactly the same file | The file must open at once: rebuilding takes seconds to minutes |
+
+## Install
+
+```bash
+pip install mlcodec-gguf
+```
+
+There are ready packages for Linux (x86-64 and ARM64, glibc 2.17 or newer), macOS (Intel and Apple silicon) and Windows (x86-64). On other
+systems, such as Alpine Linux, pip compiles the C libraries and needs Clang or GCC.
+
+## Quick start
+
+```bash
+mlcodec-gguf pack quants.fdlg model-Q4_K_M.gguf model-Q6_K.gguf --external original.safetensors --imatrix imatrix.dat
+mlcodec-gguf unpack quants.fdlg restored --external original.safetensors
+mlcodec-gguf verify restored/model-Q4_K_M.gguf --weights original.safetensors --imatrix imatrix.dat
+```
+
+Leave out `--imatrix` if the quants were made without an importance matrix. No model at hand?
+[Getting started](docs/getting-started.md) makes a tiny one, nothing is downloaded.
+
+| You want to | Command | Guide |
+|---|---|---|
+| Keep many quants of one model in little space | `pack`, `unpack`, `mirror` | [a](docs/how-to.md#a-keep-many-quants-of-one-model) |
+| Check a downloaded file | `verify` | [b](docs/how-to.md#b-check-a-downloaded-file) |
+| Publish a small folder on Hugging Face instead of large files | `recipe`, `pull` | [c](docs/how-to.md#c-publish-a-recipe-folder-on-hugging-face) |
+| Build a quant on a server when somebody asks for it | `unpack --name` | [d](docs/how-to.md#d-build-a-quant-on-demand-on-a-server) |
+| Repeat an old experiment on exactly the same file | `unpack` | [e](docs/how-to.md#e-repeat-an-old-experiment-exactly) |
+
+<details>
+<summary><b>From Python</b></summary>
+
+```python
+import mlcodec_gguf as mg
+
+mg.pack(["model-Q4_K_M.gguf", "model-Q6_K.gguf"], "quants.fdlg", external=["original.safetensors"], imatrix="imatrix.dat")
+mg.unpack("quants.fdlg", "restored", external=["original.safetensors"], overwrite=True)
+report = mg.verify("model-Q4_K_M.gguf", ["original.safetensors"], imatrix="imatrix.dat")
+print(report["verdict"])                 # exact, differs or incomplete
+```
+
+</details>
+
+## Limitations
+
+- **The original weights have to stay available,** exactly as they were. Without them there is little to gain.
+- **`verify`** confirmed 24 of 24 real files, up to 7B parameters. Larger models were not tested. A file made with an importance matrix that is
+  not available cannot be confirmed. `differs` is not proof of tampering.
+- **IQ1-IQ3 quants are slow:** 1.7-5.2 MB of file a second on one thread of an EPYC 9V74. `--gpu` and `--hints` help.
+- **Hugging Face:** `recipe` and `pull` were tested with the weights of real repositories, but not with a recipe uploaded to the live Hub.
+
+More: [limits](docs/limits.md), [questions and problems](docs/faq.md).
+
+## Documentation
+
+| Read | For |
+|---|---|
+| [Getting started](docs/getting-started.md) | A first example, step by step |
+| [How-to guides](docs/how-to.md) | Five tasks with commands and output |
+| [How it works](docs/how-it-works.md) | The idea in plain words |
+| [Commands](docs/commands.md), [Python](docs/python.md) | All options, exit codes and functions |
+| [All pages](docs/README.md) | Compatibility, format, mathematics |
+| [AGENTS.md](AGENTS.md), [llms.txt](llms.txt) | Coding agents |
+
+## Credit and prior art
+
+Developed independently by Sofia Budman. The idea of storing a recipe instead of each quant file was published before by
+**ggufpacker** (2026-07); [arXiv 2610.19498](https://arxiv.org/abs/2610.19498) showed that quant files can be derived again bit for bit and is the closest
+work to `verify`. What differs here: no uploader binary or recorded build is needed, the original weights can stay outside the container,
+and a GPU restore gives the same bytes. [Details](docs/measurements.md#credit-and-prior-art).
+
+## Related projects
+
+- [mlcodec](https://github.com/sofffik/mlcodec): model weights, checkpoints and fine-tunes, bit for bit. mlcodec-gguf uses its number coder
+- [mlcodec-replay](https://github.com/sofffik/mlcodec-replay): go back to any step of a PyTorch training run
+
+## Licence
+
+Free for personal use, study, research and noncommercial organisations under
+[PolyForm Noncommercial 1.0.0](LICENSE.md). Companies can evaluate it free for 60 days, without production use. Other
+commercial use needs a paid licence: see [COMMERCIAL.md](COMMERCIAL.md).
+
+Copyright © 2026 Sofia Budman. To cite it, use [CITATION.cff](CITATION.cff). Tables and quantisation routines in `src_c` come from or follow ggml (MIT).
+Built with AI coding agents under my direction. Design, research questions and validation are mine.

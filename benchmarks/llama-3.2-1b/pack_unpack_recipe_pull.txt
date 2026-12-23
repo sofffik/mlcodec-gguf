@@ -1,0 +1,45 @@
+# Llama-3.2-1B-Instruct, bartowski's Q4_K_M and Q6_K, the original bf16 weights and his importance matrix. Commands: gguf-pack, gguf-unpack,
+# gguf-verify, gguf-recipe, gguf-pull of mlcodec 0.2.13 (development version). Two cloud machines. Lines copied from the raw logs.
+# 'rebuilt 3 files' counts the weights file, which is only read: two quant files were rebuilt.
+
+== Linux x86_64 Python 3.12.16
+mlcodec           0.2.13
+numpy             2.5.5
+zstandard         0.26.0
+807694464 Llama-3.2-1B-Instruct-Q4_K_M.gguf
+1021800576 Llama-3.2-1B-Instruct-Q6_K.gguf
+1314426 Llama-3.2-1B-Instruct.imatrix
+894 config.json
+2471645608 model.safetensors
+STEP pack rc 0 131 s | 2 files, 1829.5 MB -> 4.0 MB (0.22 %) in 130.7 s
+container 3988186
+STEP unpack rc 0 26 s |   rebuilt 3 files, 1829 MB in 25.6 s (71 MB/s)
+same Llama-3.2-1B-Instruct-Q4_K_M.gguf
+same Llama-3.2-1B-Instruct-Q6_K.gguf
+STEP verify rc 0 102 s |   not checked: the metadata (chat template, tokenizer, hyper-parameters)
+STEP recipe rc 0 138 s | rec: 4.0 MB for 1829.5 MB of quants (0.22 %). Upload this folder; `mlcodec gguf-pull` rebuilds the files from it.
+STEP pull rc 0 27 s |   rebuilt 3 files, 1829 MB in 25.3 s (72 MB/s)
+same Llama-3.2-1B-Instruct-Q4_K_M.gguf
+same Llama-3.2-1B-Instruct-Q6_K.gguf
+FINISHED
+
+== Darwin arm64 Python 3.12.10
+mlcodec           0.2.13
+numpy             2.5.5
+zstandard         0.26.0
+894 config.json
+807694464 Llama-3.2-1B-Instruct-Q4_K_M.gguf
+1021800576 Llama-3.2-1B-Instruct-Q6_K.gguf
+1314426 Llama-3.2-1B-Instruct.imatrix
+2471645608 model.safetensors
+STEP pack rc 0 198 s | 2 files, 1829.5 MB -> 4.0 MB (0.22 %) in 198.0 s
+container 3988186
+STEP unpack rc 0 34 s |   rebuilt 3 files, 1829 MB in 32.8 s (56 MB/s)
+same Llama-3.2-1B-Instruct-Q4_K_M.gguf
+same Llama-3.2-1B-Instruct-Q6_K.gguf
+STEP verify rc 0 142 s |   not checked: the metadata (chat template, tokenizer, hyper-parameters)
+STEP recipe rc 0 208 s | rec: 4.0 MB for 1829.5 MB of quants (0.22 %). Upload this folder; `mlcodec gguf-pull` rebuilds the files from it.
+STEP pull rc 0 36 s |   rebuilt 3 files, 1829 MB in 31.9 s (57 MB/s)
+same Llama-3.2-1B-Instruct-Q4_K_M.gguf
+same Llama-3.2-1B-Instruct-Q6_K.gguf
+FINISHED

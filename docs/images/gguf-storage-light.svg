@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" width="880" height="372" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Stored size before and after</title>
+<desc id="d">Llama-3.2-1B-Instruct. Q4_K_M and Q6_K together, original weights and importance matrix at hand: 1829.5 MB before, 4.0 MB after, 0.22 percent. Q4_K_M, Q5_K_M and Q6_K together without the weights: 41.3 percent of 2.74 GB. The weights, 2.47 GB, are not part of the recipe.</desc>
+<style>@media (prefers-reduced-motion:no-preference){.fl{stroke-dasharray:7 5;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}@keyframes b0{0%,12%{transform:scaleX(1)}17%,27%{transform:scaleX(215.000)}62%,100%{transform:scaleX(1)}}.b0{transform-box:fill-box;transform-origin:left;animation:b0 8s ease-in-out infinite}@keyframes b1{0%,12%{transform:scaleX(1)}17%,27%{transform:scaleX(2.421)}62%,100%{transform:scaleX(1)}}.b1{transform-box:fill-box;transform-origin:left;animation:b1 8s ease-in-out infinite}}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker></defs>
+<rect x="1" y="1" width="878" height="370" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="24" y="36" font-size="18" font-weight="600" fill="#1f2328" text-anchor="start">What has to be stored for the quant files</text>
+<text x="24" y="59" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Llama-3.2-1B-Instruct, share of the original size. Every file came back byte for byte.</text>
+<text x="24" y="100" font-size="13" font-weight="600" fill="#59636e" text-anchor="start">The original weights and the matrix are at hand: Q4_K_M + Q6_K</text>
+<text x="24" y="126" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Quant files</text>
+<rect x="230" y="114" width="430" height="14" rx="3" fill="#eff2f5"/>
+<rect x="230" y="114" width="430.0" height="14" rx="3" fill="#818b98"/>
+<text x="856" y="126" font-size="14" font-weight="400" fill="#1f2328" text-anchor="end">1829.5 MB</text>
+<text x="24" y="156" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Recipe</text>
+<rect x="230" y="144" width="430" height="14" rx="3" fill="#eff2f5"/>
+<rect class="b0" x="230" y="144" width="2.0" height="14" fill="#bc4c00"/>
+<text x="856" y="156" font-size="14" font-weight="600" fill="#1f2328" text-anchor="end">4.0 MB (0.22 %)</text>
+<text x="24" y="204" font-size="13" font-weight="600" fill="#59636e" text-anchor="start">The original weights are missing: Q4_K_M + Q5_K_M + Q6_K</text>
+<text x="24" y="230" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Quant files</text>
+<rect x="230" y="218" width="430" height="14" rx="3" fill="#eff2f5"/>
+<rect x="230" y="218" width="430.0" height="14" rx="3" fill="#818b98"/>
+<text x="856" y="230" font-size="14" font-weight="400" fill="#1f2328" text-anchor="end">2.74 GB</text>
+<text x="24" y="260" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Container</text>
+<rect x="230" y="248" width="430" height="14" rx="3" fill="#eff2f5"/>
+<rect class="b1" x="230" y="248" width="177.6" height="14" fill="#bc4c00"/>
+<text x="856" y="260" font-size="14" font-weight="600" fill="#1f2328" text-anchor="end">41.3 %</text>
+<path d="M24 290 H856" stroke="#d1d9e0"/>
+<text x="24" y="318" font-size="13" font-weight="600" fill="#1f2328" text-anchor="start">The small number needs the original weights (2.47 GB), which are not in the recipe.</text>
+<text x="24" y="340" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">It pays when you keep the weights anyway. They serve all quants of the model.</text>
+</svg>
