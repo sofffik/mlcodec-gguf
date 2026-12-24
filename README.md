@@ -12,7 +12,7 @@ publish or check many quants of one model. If you have the original weights, a s
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/gguf-overview-dark.svg">
-  <img src="docs/images/gguf-overview-light.svg" width="880" alt="Pack: the quantiser runs again on the original weights, the result is compared with the quant files, and the differences are stored as a recipe. Unpack: the quantiser runs on the same weights, the differences are applied, the SHA-256 is checked, and the same files come back.">
+  <img src="docs/images/gguf-overview-light.svg" width="880" alt="The file Q4_K_M is a row of numbers. The same numbers are calculated again from the original model, and only two come out differently. The recipe keeps those two. To get the file back, the numbers are calculated again and the two are put in: the same file, byte for byte. Real example: two files of 1829.5 MB become a recipe of 4.0 MB. The original model is needed and not counted.">
 </picture>
 
 ## What it saves

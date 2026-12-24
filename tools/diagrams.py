@@ -1,4 +1,5 @@
 """Write the light and dark versions of the GGUF diagrams in docs/images from their sources in docs/images/src.
+The overview picture has its own script, tools/overview_diagram.py.
 
     python tools/diagrams.py          # rewrites docs/images/gguf-*-light.svg and gguf-*-dark.svg
 
@@ -15,8 +16,7 @@ COLOURS = {"#ffffff": ("#ffffff", "#0d1117"), "#d0d7de": ("#d1d9e0", "#3d444d"),
            "#ddf4ff": ("#ddf4ff", "#0c2d52"), "#0969da": ("#0969da", "#4493f8"),
            "#dafbe1": ("#dafbe1", "#12361f"), "#1a7f37": ("#1a7f37", "#3fb950"), "#ffebe9": ("#ffebe9", "#25171c"), "#cf222e": ("#cf222e", "#f85149")}
 # boxes that appear one after another: (x, y) of the box -> step
-STEPS = {"gguf-overview": {("274", "76"): 1, ("620", "76"): 2, ("274", "276"): 1, ("530", "276"): 2, ("706", "276"): 3},
-         "gguf-publish-pull": {("44", "162"): 1, ("44", "244"): 2, ("342", "244"): 3, ("640", "162"): 4, ("640", "68"): 5},
+STEPS = {"gguf-publish-pull": {("44", "162"): 1, ("44", "244"): 2, ("342", "244"): 3, ("640", "162"): 4, ("640", "68"): 5},
          "gguf-verify": {("312", "124"): 1, ("312", "40"): 2, ("590", "24"): 3, ("590", "96"): 3, ("590", "168"): 3}, "gguf-storage": {}}
 
 

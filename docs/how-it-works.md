@@ -19,7 +19,7 @@ and add a line to the note: "the left corner is one millimetre higher". Now your
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/gguf-overview-dark.svg">
-  <img src="images/gguf-overview-light.svg" width="880" alt="Pack: mlcodec-gguf runs the quantiser again on the original weights, compares the result with the quant files and stores the differences as a recipe. Unpack: it runs the quantiser on the same weights, applies the differences, checks the SHA-256 and gives back the same files.">
+  <img src="images/gguf-overview-light.svg" width="880" alt="The file Q4_K_M is a row of numbers. The same numbers are calculated again from the original model, and only two come out differently. The recipe keeps those two. To get the file back, the numbers are calculated again and the two are put in: the same file, byte for byte. Real example: two files of 1829.5 MB become a recipe of 4.0 MB. The original model is needed and not counted.">
 </picture>
 
 ## Step by step

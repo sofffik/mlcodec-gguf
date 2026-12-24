@@ -1,55 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="t d" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<title id="t">How a GGUF recipe is made and used</title>
-<desc id="d">Packing: mlcodec-gguf runs the quantiser again on the original weights, compares the result with the quant files and stores only what differs. Unpacking: it runs the quantiser on the same weights, applies the stored differences and checks the SHA-256. The files come back byte for byte.</desc>
-<style>@media (prefers-reduced-motion:no-preference){.fl{stroke-dasharray:7 5;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}@keyframes s1{0%,8%{opacity:1}11%,21%{opacity:.12}26%,100%{opacity:1}}.s1{animation:s1 8s infinite}@keyframes s2{0%,8%{opacity:1}11%,32%{opacity:.12}37%,100%{opacity:1}}.s2{animation:s2 8s infinite}@keyframes s3{0%,8%{opacity:1}11%,43%{opacity:.12}48%,100%{opacity:1}}.s3{animation:s3 8s infinite}}</style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker></defs>
-<rect x="1" y="1" width="878" height="418" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="24" y="34" font-size="16" font-weight="600" fill="#1f2328" text-anchor="start">Pack</text>
-<rect x="24" y="52" width="190" height="50" rx="6" fill="#f6f8fa" stroke="#818b98"/>
-<text x="119" y="73" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">Quant files</text>
-<text x="119" y="90" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">Q4_K_M, Q6_K, IQ4_XS</text>
-<rect x="24" y="122" width="190" height="50" rx="6" fill="#ddf4ff" stroke="#0969da"/>
-<text x="119" y="143" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">Original weights</text>
-<text x="119" y="160" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">and the importance matrix</text>
-<g class="s1">
-<rect x="274" y="76" width="270" height="72" rx="6" fill="#f6f8fa" stroke="#818b98"/>
-<text x="409" y="108" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Run the quantiser again</text>
-<text x="409" y="125" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">and compare with the quant files</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" width="880" height="434" role="img" aria-label="The file Q4_K_M is a row of numbers. The same numbers are calculated again from the original model, and only two come out differently. The recipe keeps those two. To get the file back, the numbers are calculated again and the two are put in: the same file, byte for byte. Real example: two files of 1829.5 MB become a recipe of 4.0 MB. The original model is needed and not counted." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<style>.mv{display:none}@media (prefers-reduced-motion:no-preference){.mv{display:inline}@keyframes sw{0%{transform:translateX(0);opacity:1;animation-timing-function:steps(11,end)}38%{transform:translateX(506px);opacity:1}41%,100%{transform:translateX(506px);opacity:0}}.sw{animation:sw 12s linear infinite}@keyframes d0{0%,13.8%{transform:translateY(0);opacity:0}14.3%{transform:translateY(0);opacity:1}20.8%{transform:translateY(88px);opacity:1}21.8%,100%{transform:translateY(88px);opacity:0}}.d0{animation:d0 12s ease-in-out infinite}@keyframes u0{0%,54%{transform:translateY(0);opacity:0}55%{transform:translateY(0);opacity:1}66%{transform:translateY(98px);opacity:1}67%,100%{transform:translateY(98px);opacity:0}}.u0{animation:u0 12s ease-in-out infinite}@keyframes d1{0%,31.1%{transform:translateY(0);opacity:0}31.6%{transform:translateY(0);opacity:1}38.1%{transform:translateY(88px);opacity:1}39.1%,100%{transform:translateY(88px);opacity:0}}.d1{animation:d1 12s ease-in-out infinite}@keyframes u1{0%,59%{transform:translateY(0);opacity:0}60%{transform:translateY(0);opacity:1}71%{transform:translateY(98px);opacity:1}72%,100%{transform:translateY(98px);opacity:0}}.u1{animation:u1 12s ease-in-out infinite}@keyframes ok{0%,76%{opacity:0}79%,95%{opacity:1}98%,100%{opacity:0}}.ok{animation:ok 12s linear infinite}}</style>
+<rect x=".5" y=".5" width="879" height="433" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="24" y="34" font-size="17" font-weight="600" fill="#1f2328" text-anchor="start">mlcodec-gguf: keep the recipe, not the files</text>
+<text x="24" y="56" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Each rounded version of a model can be calculated again from the original model.</text>
+<text x="24" y="89" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">The file, for example Q4_K_M</text>
+<text x="24" y="106" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">its numbers</text>
+<text x="24" y="133" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Calculated again</text>
+<text x="24" y="150" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">from the original model</text>
+<text x="24" y="177" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">The recipe keeps</text>
+<text x="24" y="194" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">only the numbers that differ</text>
+<rect x="300" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="319.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">7</text>
+<rect x="300" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="319.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">7</text>
+<rect x="300" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="346" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="365.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">3</text>
+<rect x="346" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="365.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">3</text>
+<rect x="346" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="392" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="411.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">12</text>
+<rect x="392" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="411.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">12</text>
+<rect x="392" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="438" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="457.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">9</text>
+<rect x="438" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="457.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">9</text>
+<rect x="438" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="484" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="503.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">4</text>
+<rect x="484" y="120" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00"/>
+<text x="503.0" y="140" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">5</text>
+<rect x="484" y="164" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00"/>
+<text x="503.0" y="184" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">4</text>
+<rect x="530" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="549.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">8</text>
+<rect x="530" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="549.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">8</text>
+<rect x="530" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="576" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="595.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">11</text>
+<rect x="576" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="595.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">11</text>
+<rect x="576" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="622" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="641.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">6</text>
+<rect x="622" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="641.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">6</text>
+<rect x="622" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="668" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="687.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">2</text>
+<rect x="668" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="687.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">2</text>
+<rect x="668" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="714" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="733.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">13</text>
+<rect x="714" y="120" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00"/>
+<text x="733.0" y="140" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">12</text>
+<rect x="714" y="164" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00"/>
+<text x="733.0" y="184" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">13</text>
+<rect x="760" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="779.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">5</text>
+<rect x="760" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="779.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">5</text>
+<rect x="760" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<rect x="806" y="76" width="38" height="30" rx="5" fill="#f6f8fa" stroke="#818b98"/>
+<text x="825.0" y="96" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">10</text>
+<rect x="806" y="120" width="38" height="30" rx="5" fill="#ddf4ff" stroke="#0969da"/>
+<text x="825.0" y="140" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">10</text>
+<rect x="806" y="164" width="38" height="30" rx="5" fill="none" stroke="#d1d9e0" stroke-dasharray="3 4"/>
+<path d="M24 214H856" stroke="#d1d9e0"/>
+<text x="24" y="235" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">When the file is needed</text>
+<text x="24" y="252" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">calculate, put these numbers in</text>
+<text x="24" y="275" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">The same file, byte for byte</text>
+<text x="24" y="292" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">checked by its SHA-256</text>
+<path d="M503.0 196V255m-5 -7l5 7l5 -7" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M733.0 196V255m-5 -7l5 7l5 -7" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="300" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="319.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">7</text>
+<rect x="346" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="365.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">3</text>
+<rect x="392" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="411.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">12</text>
+<rect x="438" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="457.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">9</text>
+<rect x="484" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="503.0" y="282" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">4</text>
+<rect x="530" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="549.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">8</text>
+<rect x="576" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="595.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">11</text>
+<rect x="622" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="641.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">6</text>
+<rect x="668" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="687.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">2</text>
+<rect x="714" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="733.0" y="282" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">13</text>
+<rect x="760" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="779.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">5</text>
+<rect x="806" y="262" width="38" height="30" rx="5" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="825.0" y="282" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">10</text>
+<g class="mv"><rect class="sw" x="296" y="71" width="46" height="84" rx="7" fill="none" stroke="#0969da" stroke-width="3"/>
+<g class="d0">
+<rect x="484" y="76" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00" stroke-width="2.5"/>
+<text x="503.0" y="96" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">4</text>
 </g>
-<g class="s2">
-<rect x="620" y="76" width="236" height="72" rx="6" fill="#fff1e5" stroke="#bc4c00"/>
-<text x="738" y="99.5" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Recipe</text>
-<text x="738" y="116.5" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">settings, the few differences,</text>
-<text x="738" y="133.5" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">the matrix, SHA-256 of every file</text>
+<g class="u0">
+<rect x="484" y="164" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00" stroke-width="2.5"/>
+<text x="503.0" y="184" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">4</text>
 </g>
-<path class="fl" d="M214 77 H244 V98 H272" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<path class="fl" d="M214 147 H244 V126 H272" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<path class="fl" d="M544 112 H618" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M24 200 H856" stroke="#d1d9e0"/>
-<text x="24" y="234" font-size="16" font-weight="600" fill="#1f2328" text-anchor="start">Unpack</text>
-<rect x="24" y="252" width="190" height="50" rx="6" fill="#fff1e5" stroke="#bc4c00"/>
-<text x="119" y="281.5" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">Recipe</text>
-<rect x="24" y="322" width="190" height="50" rx="6" fill="#ddf4ff" stroke="#0969da"/>
-<text x="119" y="343" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">The same weights</text>
-<text x="119" y="360" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">checked by SHA-256</text>
-<g class="s1">
-<rect x="274" y="276" width="210" height="72" rx="6" fill="#f6f8fa" stroke="#818b98"/>
-<text x="379" y="308" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Run the quantiser again</text>
-<text x="379" y="325" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">and apply the differences</text>
+<g class="d1">
+<rect x="714" y="76" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00" stroke-width="2.5"/>
+<text x="733.0" y="96" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">13</text>
 </g>
-<g class="s2">
-<rect x="530" y="276" width="130" height="72" rx="6" fill="#f6f8fa" stroke="#818b98"/>
-<text x="595" y="307" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">Compare</text>
-<text x="595" y="326" font-size="15" font-weight="400" fill="#1f2328" text-anchor="middle">SHA-256</text>
+<g class="u1">
+<rect x="714" y="164" width="38" height="30" rx="5" fill="#fff1e5" stroke="#bc4c00" stroke-width="2.5"/>
+<text x="733.0" y="184" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">13</text>
 </g>
-<g class="s3">
-<rect x="706" y="276" width="150" height="72" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
-<text x="781" y="308" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">The same files</text>
-<text x="781" y="325" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">byte for byte</text>
-</g>
-<path class="fl" d="M214 277 H244 V298 H272" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<path class="fl" d="M214 347 H244 V326 H272" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<path class="fl" d="M484 312 H528" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<path class="fl" d="M660 312 H704" fill="none" stroke="#59636e" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="24" y="400" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">The original weights are not inside the recipe. Keep them, or know where to get exactly the same file.</text>
+<rect class="ok" x="295" y="257" width="554" height="40" rx="8" fill="none" stroke="#1a7f37" stroke-width="3"/></g>
+<path d="M24 314H856" stroke="#d1d9e0"/>
+<text x="24" y="338" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Real example: Q4_K_M and Q6_K of Llama-3.2-1B-Instruct</text>
+<text x="24" y="364" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Two files</text>
+<rect x="120" y="352" width="620" height="16" rx="3" fill="#818b98"/>
+<text x="856" y="365" font-size="14" font-weight="600" fill="#1f2328" text-anchor="end">1829.5 MB</text>
+<text x="24" y="390" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">One recipe</text>
+<rect x="120" y="378" width="1.4" height="16" fill="#bc4c00"/>
+<text x="130" y="391" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">4.0 MB</text>
+<text x="24" y="418" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">The original model, 2.47 GB, is not counted: you need it to calculate the files again. The numbers in the cells are an example.</text>
 </svg>
