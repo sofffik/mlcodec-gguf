@@ -22,6 +22,11 @@ def heads(p):
 
 pages = [os.path.join(d, n) for d, dirs, names in os.walk(ROOT) for n in names if n.endswith(".md") or n == "llms.txt"
          if not {".git", "research", "build", "node_modules"} & set(os.path.relpath(d, ROOT).split(os.sep))]
+bad = []                                                                               # paths written in commands and text
+for p in pages:
+    for x in re.findall(r"(?<![\w./-])((?:examples|tests|tools|benchmarks|docs|src_c)/[\w./-]*\w)", re.sub(r"\]\([^)]*\)|https?:\S+", "", read(p))):
+        if not os.path.exists(os.path.join(ROOT, x)): bad.append("%s: %s" % (os.path.relpath(p, ROOT), x))
+check("paths named in the text", sorted(set(bad)))
 bad, images = [], set()
 for p in pages:
     t = re.sub(r"`[^`\n]*`", "", plain(read(p)))

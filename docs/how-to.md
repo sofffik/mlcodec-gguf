@@ -8,7 +8,7 @@
 | Build a quant only when somebody asks for it | [d](#d-build-a-quant-on-demand-on-a-server) |
 | Run an old experiment on exactly the same file | [e](#e-repeat-an-old-experiment-exactly) |
 
-Every task has a small program in [examples/gguf](../examples/README.md) that makes its own files. The outputs below come from
+Every task has a small program in [examples](../examples/README.md) that makes its own files. The outputs below come from
 those programs. Long lines are shortened with `...`.
 
 ## a. Keep many quants of one model

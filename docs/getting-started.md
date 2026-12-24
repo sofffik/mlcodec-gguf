@@ -4,7 +4,7 @@ This page takes a few minutes. It works on a tiny model that is made on your com
 
 ## Install
 
-You need Python 3.8 or newer. The GGUF commands also need the package `zstandard`, which the extra `gguf` installs.
+You need Python 3.8 or newer.
 
 Install it:
 
@@ -16,12 +16,17 @@ python -m pip install "mlcodec-gguf[gpu] @ git+https://github.com/sofffik/mlcode
 
 `pip` compiles the C library and needs Clang or GCC. On Windows it downloads Zig by itself. The package is not on PyPI yet.
 
-The example programs are in the repository: clone it first.
+The example programs are in the repository. Get it and go into its folder:
+
+```bash
+git clone https://github.com/sofffik/mlcodec-gguf
+cd mlcodec-gguf
+```
 
 ## Make a small model
 
 ```bash
-python examples/gguf/demo_model.py demo
+python examples/demo_model.py demo
 ```
 ```text
   11442112 bytes  demo/weights/model.safetensors

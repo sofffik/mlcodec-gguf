@@ -12,6 +12,7 @@ New here? Read [Getting started](getting-started.md), then pick a task from [How
 | [Getting started](getting-started.md) | Install, pack, unpack and check a first file. Nothing is downloaded |
 | [How-to guides](how-to.md) | Keep many quants, check a download, publish a recipe, build on demand, repeat an experiment |
 | [How it works](how-it-works.md) | The idea in plain language |
+| [Use cases](use-cases.md) | What was tried on real files, what was not, and what does not fit |
 | [Limits](limits.md) | When not to use it |
 | [Questions and problems](faq.md) | What a message means and what to do |
 

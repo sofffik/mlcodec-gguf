@@ -25,5 +25,14 @@ jobs:
         run: |
           python -m pip install ziglang gguf pytest pytest-xdist .
           python build_lib.py
+      - name: lint
+        run: |
+          python -m pip install ruff
+          python -m ruff check --select E9,F --ignore F841 .     # F841: some assignments only drop a reference
+      - name: shell examples, as a reader runs them
+        shell: bash
+        run: |
+          sh examples/keep_many_quants.sh
+          sh examples/check_download.sh
       - name: test
         run: python -m pytest tests -q -n 4

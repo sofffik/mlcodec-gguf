@@ -3,11 +3,12 @@
 **Keep many GGUF quants of a model as one small recipe. Get every file back byte for byte. Check where a downloaded quant comes from.**
 
 [![Licence: PolyForm Noncommercial](https://img.shields.io/badge/licence-PolyForm%20Noncommercial-blue.svg)](LICENSE.md)
+[![tests](https://github.com/sofffik/mlcodec-gguf/actions/workflows/tests.yml/badge.svg)](https://github.com/sofffik/mlcodec-gguf/actions/workflows/tests.yml)
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
 ![Linux, macOS, Windows](https://img.shields.io/badge/system-Linux%20%7C%20macOS%20%7C%20Windows-blue.svg)
 
-A quant such as `Q4_K_M` is computed from the original weights of a model by llama.cpp's quantiser. mlcodec-gguf repeats this computation,
-compares the result with the real file, and stores only what differs. Later it computes the file again and checks its SHA-256.
+mlcodec-gguf is a command-line tool and Python package that stores quantised GGUF model files (llama.cpp) as a small recipe, for people who keep,
+publish or check many quants of one model. If you have the original weights, a set of quants took under 4 % of its size in most repositories tested.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/gguf-overview-dark.svg">
@@ -39,6 +40,22 @@ Tables, machines and raw logs: [Sizes and speed](docs/measurements.md).
 | You want to know whether a download was made from the published weights | You want to know whether a model is safe: the chat template and the tokenizer are not checked |
 | You want to repeat an old experiment on exactly the same file | The file must open at once: rebuilding takes seconds to minutes |
 
+## How it works
+
+A quant such as `Q4_K_M` is not independent data. llama.cpp's quantiser computed it from the original weights of the model.
+
+1. **Pack:** mlcodec-gguf contains its own version of that quantiser. It repeats the computation, compares the result with the real file, and
+   stores only the settings and what differs.
+2. **Unpack:** it computes the file again from the same weights, applies the differences and checks the SHA-256. A wrong file is never left on disk.
+3. **Verify** is the same comparison. If nothing differs, the quant was made from these weights:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/gguf-verify-dark.svg">
+  <img src="docs/images/gguf-verify-light.svg" width="880" alt="The command verify makes every tensor again from the published weights and the importance matrix and compares every byte. The answers are EXACT with exit code 0, DIFFERS with exit code 1 and INCOMPLETE with exit code 2. The metadata is not checked.">
+</picture>
+
+In plain words: [How it works](docs/how-it-works.md). In detail: [technical description](docs/technical.md), [mathematics](docs/mathematics.md).
+
 ## Install
 
 ```bash
@@ -68,6 +85,8 @@ Leave out `--imatrix` if the quants were made without an importance matrix. No m
 | Publish a small folder on Hugging Face instead of large files | `recipe`, `pull` | [c](docs/how-to.md#c-publish-a-recipe-folder-on-hugging-face) |
 | Build a quant on a server when somebody asks for it | `unpack --name` | [d](docs/how-to.md#d-build-a-quant-on-demand-on-a-server) |
 | Repeat an old experiment on exactly the same file | `unpack` | [e](docs/how-to.md#e-repeat-an-old-experiment-exactly) |
+
+The first two were run on real repositories, the others only in part: [use cases and their status](docs/use-cases.md).
 
 <details>
 <summary><b>From Python</b></summary>
@@ -99,7 +118,9 @@ More: [limits](docs/limits.md), [questions and problems](docs/faq.md).
 |---|---|
 | [Getting started](docs/getting-started.md) | A first example, step by step |
 | [How-to guides](docs/how-to.md) | Five tasks with commands and output |
+| [Use cases](docs/use-cases.md) | What was tried on real files, what was not, and what does not fit |
 | [How it works](docs/how-it-works.md) | The idea in plain words |
+| [Questions and problems](docs/faq.md) | Comparison with other tools, error messages |
 | [Commands](docs/commands.md), [Python](docs/python.md) | All options, exit codes and functions |
 | [All pages](docs/README.md) | Compatibility, format, mathematics |
 | [AGENTS.md](AGENTS.md), [llms.txt](llms.txt) | Coding agents |
@@ -115,6 +136,7 @@ and a GPU restore gives the same bytes. [Details](docs/measurements.md#credit-an
 
 - [mlcodec](https://github.com/sofffik/mlcodec): model weights, checkpoints and fine-tunes, bit for bit. mlcodec-gguf uses its number coder
 - [mlcodec-replay](https://github.com/sofffik/mlcodec-replay): go back to any step of a PyTorch training run
+- [All projects](https://github.com/sofffik) of the author
 
 ## Licence
 

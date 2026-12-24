@@ -141,7 +141,7 @@ Eight of them end at 0.02-3.8 %. Three do not: one is a ternary model, stored in
 fine-tune were not named, only those of the base model. The original weights are not counted in the sizes, and no importance matrix was
 used. The total is a sum over three runs of 2026-12-03 (nine repositories in the first, Qwen2.5-1.5B and Ternary-Bonsai in later
 runs with newer code); it was not measured again with this package. Raw lines:
-[gguf-11-repositories.txt](../benchmarks/11-repositories.txt).
+[11-repositories.txt](../benchmarks/11-repositories.txt).
 
 ## Credit and prior art
 

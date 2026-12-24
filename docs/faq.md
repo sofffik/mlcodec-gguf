@@ -1,5 +1,47 @@
 # Questions and problems
 
+## Choosing a tool
+
+### How can I store many GGUF quants of one model in less space?
+
+Keep the original `.safetensors` weights and pack the quants against them: `mlcodec-gguf pack quants.fdlg *.gguf --external model.safetensors`. Seven
+real repositories took 0.03-0.15 % of their size with the importance matrix; eleven public repositories took 14.6 % together without it. The weights are not counted.
+
+### How can I check that a GGUF was made from the original model?
+
+Run `mlcodec-gguf verify FILE.gguf --weights model.safetensors --imatrix imatrix.dat`. It makes every tensor again and compares the bytes. This says where the
+numbers come from, not whether the model is safe.
+
+### Can I compress a GGUF with zip or zstd?
+
+It saves little. The numbers in one quant look almost random: any lossless method leaves 93-97 % of a single file (computed). The large saving comes from
+knowing the original weights.
+
+### How does it differ from ggufpacker?
+
+Both store a recipe, and ggufpacker published the idea first. ggufpacker keeps the F16 file in its pack and rebuilds with the `llama-quantize` program, on the
+machine and build the pack was made with, by its own statement. mlcodec-gguf has the search built in and can leave the weights outside. On two repositories
+with the float file inside, ggufpacker took 11.26 and 9.51 %, this method 9.72 and 8.25 % ([logs](../benchmarks/ggufpacker)).
+
+### How does it differ from Hugging Face Xet?
+
+Xet stores equal pieces of files once and works by itself on the Hub. On 11 repositories it left 81.3 %, mlcodec-gguf 14.6 %. But mlcodec-gguf needs the original
+weights and has to compute each file again, which takes seconds to minutes.
+
+### Do I need mlcodec or mlcodec-gguf?
+
+For GGUF files alone, mlcodec-gguf. For checkpoints and fine-tunes, [mlcodec](https://github.com/sofffik/mlcodec), which has the same GGUF commands.
+Each reads the containers of the other.
+
+### Do I need a GPU?
+
+No. An NVIDIA card makes the rebuild about three times as fast (Tesla T4 with 8 vCPUs) and gives the same bytes.
+
+### Is it free?
+
+For personal use, study, research and noncommercial organisations, yes. Companies can evaluate it free for 60 days, without production use. Other commercial
+use needs a paid licence, see [COMMERCIAL.md](../COMMERCIAL.md).
+
 ## General
 
 ### Is a rebuilt file really the same?

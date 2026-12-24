@@ -18,8 +18,9 @@ Measured, every file identical after the rebuild; the original weights are not c
 - [README](README.md): what it does, when to use it, limits
 - [Getting started](docs/getting-started.md): a first example without downloads
 - [How-to guides](docs/how-to.md): keep many quants, check a download, publish a recipe, build on demand, repeat an experiment
+- [Use cases](docs/use-cases.md): tried on real files, plausible, not suitable
 - [Commands](docs/commands.md): options and exit codes
 - [Python](docs/python.md): functions
-- [Limits](docs/limits.md) and [questions](docs/faq.md)
+- [Limits](docs/limits.md) and [questions](docs/faq.md), with a comparison to ggufpacker, Hugging Face Xet and zstd
 - [Measurements](docs/measurements.md): sizes, speed, credit and prior art
 - [Notes for coding agents](AGENTS.md)

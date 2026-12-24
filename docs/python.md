@@ -8,7 +8,7 @@ The commands are thin covers over three modules.
 | `mlcodec_gguf.gguf_verify` | `verify` |
 | `mlcodec_gguf.gguf_hub` | `recipe`, `pull` |
 
-The blocks on this page run one after another, in the folder `examples/gguf`.
+The blocks on this page run one after another, in the folder `examples`.
 
 ```python
 from demo_model import make                       # tiny files, nothing is downloaded

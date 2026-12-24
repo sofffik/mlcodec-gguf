@@ -29,7 +29,7 @@ Apple silicon. `pip check` finds no conflict, all of them can be imported in one
 
 ## From other languages
 
-The commands work from any language that can start a program. The C library `ggufq` in `mlcodec/_lib` can also be called directly. A block
+The commands work from any language that can start a program. The C library `ggufq` in `mlcodec_gguf/_lib` can also be called directly. A block
 decoder call gave the exact bytes from **C, C++, Rust, Go, Node.js (koffi) and C#** on Linux x86-64.
 
 There is no public header, and the C functions are internal: they may change between versions. The stable interfaces are the

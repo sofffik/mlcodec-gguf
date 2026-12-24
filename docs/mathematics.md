@@ -292,7 +292,7 @@ size on real files.
 **External safetensors.** An external reference (`pack(..., external=...)`, section 13.8) need not be a GGUF
 file: `_is_st(path)` is true when the path string, lower-cased, ends in `.safetensors`, and such a file is read
 by `_st_tensors` instead of the strict GGUF parser; it is **named, not stored**, checked by size and sha256 at
-unpack time (section 13.8), and `docs/API.md` exposes it. A safetensors external file is **not** added to
+unpack time (section 13.8), and [the Python page](python.md) describes the functions. A safetensors external file is **not** added to
 `xseat` by name (`if _is_st(p): continue`); it is used **only** by content **pairing** (below).
 
 **What `_st_tensors` reads.** A safetensors file: 8-byte little-endian u64 header length `n`, then `n` bytes of
