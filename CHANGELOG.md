@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-24)
 
 First version as a package of its own. The code is the GGUF part of [mlcodec 0.2.13](https://github.com/sofffik/mlcodec/blob/main/CHANGELOG.md):
 

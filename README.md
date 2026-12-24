@@ -59,13 +59,14 @@ In plain words: [How it works](docs/how-it-works.md). In detail: [technical desc
 ## Install
 
 ```bash
-pip install git+https://github.com/sofffik/mlcodec-gguf
+pip install mlcodec-gguf
 ```
 
-pip compiles the C library, so it needs Clang or GCC. On Windows it downloads Zig by itself. The package is not on PyPI yet.
+[On PyPI](https://pypi.org/project/mlcodec-gguf/) there are ready packages for Linux (x86-64, ARM64), macOS (Intel, Apple silicon) and Windows (x86-64). No
+compiler is needed there. Other systems need Clang or GCC.
 
-Without a compiler: the same commands are inside [mlcodec](https://github.com/sofffik/mlcodec), which has ready packages for Linux, macOS and
-Windows. `pip install "mlcodec[gguf]"` gives you `mlcodec gguf-pack`, `mlcodec gguf-verify` and so on.
+The same commands are also inside [mlcodec](https://github.com/sofffik/mlcodec): `pip install "mlcodec[gguf]"` gives you `mlcodec gguf-pack`,
+`mlcodec gguf-verify` and so on.
 
 ## Quick start
 

@@ -4,7 +4,7 @@
 > Also checks whether a downloaded quant was made from given weights. Free for personal, research and noncommercial use (PolyForm
 > Noncommercial 1.0.0); commercial use needs a written licence from the author, Sofia Budman; companies may evaluate it free for 60 days.
 
-Install: `pip install git+https://github.com/sofffik/mlcodec-gguf` (needs Clang or GCC; not on PyPI yet). Pack: `mlcodec-gguf pack quants.fdlg *.gguf --external original.safetensors --imatrix imatrix.dat`.
+Install: `pip install mlcodec-gguf` (ready packages for Linux, macOS and Windows). Pack: `mlcodec-gguf pack quants.fdlg *.gguf --external original.safetensors --imatrix imatrix.dat`.
 Rebuild: `mlcodec-gguf unpack quants.fdlg out --external original.safetensors`. Check: `mlcodec-gguf verify FILE.gguf --weights original.safetensors`.
 
 Measured, every file identical after the rebuild; the original weights are not counted in the sizes:

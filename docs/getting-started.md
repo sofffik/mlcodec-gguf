@@ -9,12 +9,13 @@ You need Python 3.8 or newer.
 Install it:
 
 ```bash
-python -m pip install "mlcodec-gguf @ git+https://github.com/sofffik/mlcodec-gguf"         # pack, unpack, verify
-python -m pip install "mlcodec-gguf[hub] @ git+https://github.com/sofffik/mlcodec-gguf"    # also recipe and pull
-python -m pip install "mlcodec-gguf[gpu] @ git+https://github.com/sofffik/mlcodec-gguf"    # also --gpu: CuPy for CUDA 12
+python -m pip install mlcodec-gguf             # pack, unpack, verify
+python -m pip install "mlcodec-gguf[hub]"      # also recipe and pull
+python -m pip install "mlcodec-gguf[gpu]"      # also --gpu: CuPy for CUDA 12
 ```
 
-`pip` compiles the C library and needs Clang or GCC. On Windows it downloads Zig by itself. The package is not on PyPI yet.
+There are ready packages for Linux (x86-64, ARM64), macOS (Intel, Apple silicon) and Windows (x86-64). On other systems `pip` compiles the C library and
+needs Clang or GCC.
 
 The example programs are in the repository. Get it and go into its folder:
 
