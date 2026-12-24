@@ -14,7 +14,7 @@ A tensor is
   unchecked  no tensor of the weights matches it, or its scales could not be re-derived
 What is NOT checked: the metadata (chat template, tokenizer, hyper-parameters) and whether the weights themselves are
 trustworthy. A 'differs' is not proof of tampering: an unknown quantiser build gives the same picture."""
-import hashlib, json, os, re, tempfile
+import json, os, re, tempfile
 
 import numpy as np
 
