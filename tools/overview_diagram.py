@@ -4,6 +4,7 @@
 
 The drawing is complete and readable at every moment. The motion only points at the place where something happens."""
 import os
+from xml.sax.saxutils import escape
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "images")
 C=dict(light=dict(bg="#ffffff",line="#d1d9e0",ink="#1f2328",mute="#59636e",box="#f6f8fa",edge="#818b98",blue="#ddf4ff",blueE="#0969da",org="#fff1e5",orgE="#bc4c00",grn="#dafbe1",grnE="#1a7f37"),
@@ -48,7 +49,9 @@ def draw(mode):
     t(24,390,"One recipe",14); o.append(f'<rect x="120" y="378" width="1.4" height="16" fill="{c["orgE"]}"/>'); t(130,391,"4.0 MB",14,600)
     t(24,418,"The original model, 2.47 GB, is not counted: you need it to calculate the files again. The numbers in the cells are an example.",13,f="mute")
     alt="The file Q4_K_M is a row of numbers. The same numbers are calculated again from the original model, and only two come out differently. The recipe keeps those two. To get the file back, the numbers are calculated again and the two are put in: the same file, byte for byte. Real example: two files of 1829.5 MB become a recipe of 4.0 MB. The original model is needed and not counted."
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" width="880" height="434" role="img" aria-label="{alt}" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Noto Sans\',Helvetica,Arial,sans-serif">\n'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" width="880" height="434" role="img" aria-labelledby="gguf-title" aria-describedby="gguf-desc" font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'Noto Sans\',Helvetica,Arial,sans-serif">\n'
+      '<title id="gguf-title">Rebuilding GGUF files from original weights and a small recipe</title>\n'
+      f'<desc id="gguf-desc">{escape(alt)}</desc>\n'
       f'<style>.mv{{display:none}}@media (prefers-reduced-motion:no-preference){{.mv{{display:inline}}{"".join(css)}}}</style>\n<rect x=".5" y=".5" width="879" height="433" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/>\n'+"\n".join(o)+"\n</svg>\n")
 if __name__=="__main__":
     for m in("light","dark"): open(os.path.join(ROOT, f"gguf-overview-{m}.svg"),"w",encoding="utf-8",newline="\n").write(draw(m))
